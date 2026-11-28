@@ -17,10 +17,11 @@ namespace DalList
 
             if (DataSource.Students.Any(s => s?.StudentId == item.StudentId))
             {
-                throw new Exception($"Student with ID {item.StudentId} already exists");
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
 MethodBase.GetCurrentMethod().DeclaringType.FullName,
 $"Error,student with ID {item.StudentId} already exists");
+                throw new Exception($"Student with ID {item.StudentId} already exists");
+
             }
                 DataSource.Students.Add(item);
 
@@ -60,7 +61,6 @@ $"Error,id:{id} not found");
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
 MethodBase.GetCurrentMethod().DeclaringType.FullName,
 "Student deleted successfully");
-            throw new NotExistsExceptions("The id not found");
 
         }
 
@@ -74,6 +74,21 @@ MethodBase.GetCurrentMethod().DeclaringType.FullName,
             "Finished reading Student");
             return DataSource.Students.FirstOrDefault(
       x => x != null && x.StudentId == id);
+        }
+
+        public Student? Read(Func<Student, bool> filter)
+        {
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                "Start reading Student with filter");
+
+            Student? result = DataSource.Students.FirstOrDefault(x => x != null && filter(x));
+
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                "Finished reading Student with filter");
+
+            return result;
         }
 
         public List<Student?> ReadAll()

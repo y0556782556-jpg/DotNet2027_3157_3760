@@ -48,6 +48,21 @@ $"Error,not to delete");
       x => x != null && x.StudentQuestionId == id);
         }
 
+        public StudentQuestion? Read(Func<StudentQuestion, bool> filter)
+        {
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                "Start reading StudentQuestion with filter");
+
+            StudentQuestion? result = DataSource.StudentQuestions.FirstOrDefault(x => x != null && filter(x));
+
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                "Finished reading StudentQuestion with filter");
+
+            return result;
+        }
+
         public List<StudentQuestion?> ReadAll()
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,

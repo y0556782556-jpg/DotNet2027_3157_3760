@@ -35,18 +35,30 @@ $"Error,not to delete");
             throw new Exception("not to delete");
         }
 
-        public Exam? Read(int id)
+        public Exam? Read(Func<Exam, bool> filter)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Start reading Exam");
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                "Start reading Exam with filter");
+
+            Exam? result = DataSource.Exams.FirstOrDefault(x => x != null && filter(x));
 
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-             MethodBase.GetCurrentMethod().DeclaringType.FullName,
-            "Finished reading Exam");
-            return DataSource.Exams.FirstOrDefault(
-            x => x != null && x.ExamId == id);
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                "Finished reading Exam with filter");
 
+            return result;
+        }
+
+        public Exam? Read(Func<Exam, bool> filter)
+        {
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                "Start reading Exam with filter");
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+             MethodBase.GetCurrentMethod().DeclaringType.FullName,
+             "Finished reading Exam with filter");
+            return DataSource.Exams.FirstOrDefault(x => x != null && filter(x));
         }
 
         public List<Exam?> ReadAll()

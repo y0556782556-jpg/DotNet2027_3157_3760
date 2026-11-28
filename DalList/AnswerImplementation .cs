@@ -68,6 +68,20 @@ $"Error,id:{id} not found");
             return DataSource.Answers.FirstOrDefault(
                  x => x != null && x.AnswerId == id);
         }
+        public Answer? Read(Func<Answer, bool> filter)
+        {
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                "Start reading Answer with filter");
+
+            Answer? result = DataSource.Answers.FirstOrDefault(x => x != null && filter(x));
+
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                "Finished reading Answer with filter");
+
+            return result;
+        }
 
         public List<Answer> ReadAll()
         {

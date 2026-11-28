@@ -138,16 +138,16 @@ namespace DalTest
 
         private static void CreateStudents()
         {
-            s_dal.Student.Create(new Student(123, "Rachel Levi", 1, 100));
-            s_dal.Student.Create(new Student(456, "Michal Choen", 1, 80));
-            s_dal.Student.Create(new Student(789, "Yeal Israeli", 2, 90));
-            s_dal.Student.Create(new Student(101, "Chaya Rath", 2, 55));
-            s_dal.Student.Create(new Student(753, "Shira Gantz", 3, 78));
-            s_dal.Student.Create(new Student(963, "Ruth Beri", 3, 96));
-            s_dal.Student.Create(new Student(785, "Shani More", 4, 100));
-            s_dal.Student.Create(new Student(155, "Renana Vinter", 4, 90));
-            s_dal.Student.Create(new Student(893, "Mali Lev", 5, 89));
-            s_dal.Student.Create(new Student(745, "Naama Sompo", 5, 76));
+            s_dal.Student.Create(new Student(123,1000, "Rachel Levi", 1, 100));
+            s_dal.Student.Create(new Student(456, 1001, "Michal Choen", 1, 80));
+            s_dal.Student.Create(new Student(789, 1002, "Yeal Israeli", 2, 90));
+            s_dal.Student.Create(new Student(101, 1003, "Chaya Rath", 2, 55));
+            s_dal.Student.Create(new Student(753, 1004, "Shira Gantz", 3, 78));
+            s_dal.Student.Create(new Student(963, 1005, "Ruth Beri", 3, 96));
+            s_dal.Student.Create(new Student(785,1006, "Shani More", 4, 100));
+            s_dal.Student.Create(new Student(155, 1007, "Renana Vinter", 4, 90));
+            s_dal.Student.Create(new Student(893, 1008, "Mali Lev", 5, 89));
+            s_dal.Student.Create(new Student(745, 1009, "Naama Sompo", 5, 76));
         }
 
         private static void CreateQuestion()

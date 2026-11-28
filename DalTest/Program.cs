@@ -152,10 +152,11 @@ $"Error:{e}");
             int id = 0;
           if(isApdate)
                 id = GetIntInput("Insert id");
+            int sec = GetIntInput("Insert second id");
             string name = GetStringInput("Insert name");
             int examId = GetIntInput("Insert examId");
             int grade = GetIntInput("Insert grade");
-            return new Student(id, name, examId, grade);
+            return new Student(id,sec, name, examId, grade);
 
         }
         private static StudentQuestion GetStudentQuestion(bool isApdate)

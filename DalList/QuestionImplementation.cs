@@ -70,6 +70,21 @@ MethodBase.GetCurrentMethod().DeclaringType.FullName,
             x => x != null && x.QuestionId == id);
         }
 
+        public Question? Read(Func<Question, bool> filter)
+        {
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                "Start reading Question with filter");
+
+            Question? result = DataSource.Questions.FirstOrDefault(x => x != null && filter(x));
+
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                "Finished reading Question with filter");
+
+            return result;
+        }
+
         public List<Question?> ReadAll()
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
