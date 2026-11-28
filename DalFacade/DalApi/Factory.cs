@@ -14,7 +14,9 @@ public static class Factory
             try { Assembly.Load(dal ?? throw new DalConfigException($"Package {dal} is null")); }
             catch (Exception ex) { throw new DalConfigException($"Failed to load {dal}.dll package", ex); }
 
-            Type type = Type.GetType($"Dal.{dal}, {dal}") ??
+            Type type = Type.GetType($"{dal}.{dal}, {dal}")??
+
+            //Type type = Type.GetType($"Dal.{dal}, {dal}") ??
                 throw new DalConfigException($"Class Dal.{dal} was not found in {dal}.dll");
 
             return type.GetProperty("Instance", BindingFlags.Public | BindingFlags.Static)?.GetValue(null) as IDal ??
