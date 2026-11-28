@@ -65,7 +65,7 @@ namespace DalList
         }
 
 
-        public List<Question?> ReadAll(Func<Question, bool>? filter = null)
+        
         public Question? Read(Func<Question, bool> filter)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
@@ -81,7 +81,7 @@ namespace DalList
             return result;
         }
 
-        public List<Question?> ReadAll()
+        public List<Question?> ReadAll(Func<Question, bool>? filter = null)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
             MethodBase.GetCurrentMethod().DeclaringType.FullName,

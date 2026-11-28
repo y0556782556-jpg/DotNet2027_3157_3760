@@ -63,7 +63,6 @@ namespace DalList
             return result;
         }
 
-        public List<StudentQuestion?> ReadAll()
         public List<StudentQuestion?> ReadAll(Func<StudentQuestion, bool>? filter = null)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,

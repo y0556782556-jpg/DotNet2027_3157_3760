@@ -82,7 +82,6 @@ namespace DalList
             return result;
         }
 
-        public List<Student?> ReadAll()
 
         public List<Student?> ReadAll(Func<Student, bool>? filter = null)
         {

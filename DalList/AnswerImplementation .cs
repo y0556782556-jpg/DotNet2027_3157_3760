@@ -64,7 +64,6 @@ namespace Dal
             return DataSource.Answers.FirstOrDefault(
                  x => x != null && x.AnswerId == id);
         }
-        public List<Answer> ReadAll(Func<Answer, bool>? filter = null)
         public Answer? Read(Func<Answer, bool> filter)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
@@ -80,7 +79,7 @@ namespace Dal
             return result;
         }
 
-        public List<Answer> ReadAll()
+        public List<Answer> ReadAll(Func<Answer, bool>? filter = null)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
             MethodBase.GetCurrentMethod().DeclaringType.FullName,
