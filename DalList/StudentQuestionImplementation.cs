@@ -3,6 +3,7 @@ using DalApi;
 using DO;
 using System.Reflection;
 using Tools;
+using System.Linq;
 
 namespace DalList
 {
@@ -23,15 +24,14 @@ namespace DalList
             MethodBase.GetCurrentMethod().DeclaringType.FullName,
             $"StudentQuestion created successfully with ID: {id}");
 
-
             return id;
         }
 
         public void Delete(int id)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-$"Error,not to delete");
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            $"Error,not to delete");
             throw new Exception("not to delete");
         }
 
@@ -45,7 +45,7 @@ $"Error,not to delete");
             "Finished reading StudentQuestion");
 
             return DataSource.StudentQuestions.FirstOrDefault(
-      x => x != null && x.StudentQuestionId == id);
+                       x => x != null && x.StudentQuestionId == id);
         }
 
         public StudentQuestion? Read(Func<StudentQuestion, bool> filter)
@@ -64,42 +64,44 @@ $"Error,not to delete");
         }
 
         public List<StudentQuestion?> ReadAll()
+        public List<StudentQuestion?> ReadAll(Func<StudentQuestion, bool>? filter = null)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Start reading all StudentQuestions");
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Start reading all StudentQuestions");
+
+            List<StudentQuestion> result = filter == null
+                     ? DataSource.StudentQuestions.ToList()
+                     : DataSource.StudentQuestions.Where(filter).ToList();
 
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
              MethodBase.GetCurrentMethod().DeclaringType.FullName,
             "Finished reading all StudentQuestions");
 
-            return new List<StudentQuestion?>(DataSource.StudentQuestions);
+            return result;
         }
 
         public void Update(StudentQuestion item)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Start updating StudentQuestion");
-            for (int i = 0; i < DataSource.StudentQuestions.Count; i++)
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Start updating StudentQuestion");
+
+            StudentQuestion studentQuestion = DataSource.StudentQuestions
+                .FirstOrDefault(a => a != null && a.StudentQuestionId == item.StudentQuestionId);
+            if(studentQuestion==null)
             {
-                if (DataSource.StudentQuestions[i]?.StudentQuestionId == item.StudentQuestionId)
-                {
-                    DataSource.StudentQuestions.RemoveAt(i);
+                LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                $"Error,id:{item.StudentQuestionId} not found");
+
+                throw new Exception($"StudentQuestion with ID {item.StudentQuestionId} does not exist");
+            }
+                    DataSource.StudentQuestions.Remove(studentQuestion);
                     DataSource.StudentQuestions.Add(item);
                     LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"StudentQuestion updated successfully");
-                    return;
-
-                }
-
-            }
-            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-$"Error,id:{item.StudentQuestionId} not found");
-            throw new Exception($"StudentQuestion with ID {item.StudentQuestionId} does not exist");
-
+                    MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                    "StudentQuestion updated successfully");
         }
     }
 }

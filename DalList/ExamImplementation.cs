@@ -3,6 +3,7 @@ using DalApi;
 using DO;
 using System.Reflection;
 using Tools;
+using System.Linq;
 
 namespace DalList
 {
@@ -30,25 +31,22 @@ namespace DalList
         public void Delete(int id)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
- MethodBase.GetCurrentMethod().DeclaringType.FullName,
-$"Error,not to delete");
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            $"Error,not to delete");
             throw new Exception("not to delete");
         }
 
-        public Exam? Read(Func<Exam, bool> filter)
+        public Exam? Read(int id)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-                MethodBase.GetCurrentMethod().DeclaringType.FullName,
-                "Start reading Exam with filter");
-
-            Exam? result = DataSource.Exams.FirstOrDefault(x => x != null && filter(x));
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Start reading Exam");
 
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-                MethodBase.GetCurrentMethod().DeclaringType.FullName,
-                "Finished reading Exam with filter");
-
-            return result;
-        }
+             MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Finished reading Exam");
+            return DataSource.Exams.FirstOrDefault(
+            x => x != null && x.ExamId == id);
 
         public Exam? Read(Func<Exam, bool> filter)
         {
@@ -61,41 +59,44 @@ $"Error,not to delete");
             return DataSource.Exams.FirstOrDefault(x => x != null && filter(x));
         }
 
-        public List<Exam?> ReadAll()
+        public List<Exam?> ReadAll(Func<Exam, bool>? filter = null)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Start reading all Exams");
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Start reading all Exams");
+
+            List<Exam> result = filter == null
+                ? DataSource.Exams.ToList()
+                : DataSource.Exams.Where(filter).ToList();
 
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-             MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
             "Finished reading all Exams");
-            return new List<Exam?>(DataSource.Exams);
+
+            return result;
         }
 
         public void Update(Exam item)
         {
-            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Start updating Exam");
-            for (int i = 0; i < DataSource.Exams.Count; i++)
+             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+             MethodBase.GetCurrentMethod().DeclaringType.FullName,
+             "Start updating Exam");
+            Exam? exam = DataSource.Exams
+              .FirstOrDefault(a => a != null && a.ExamId == item.ExamId);
+            if(exam==null)
             {
-                if (DataSource.Exams[i]?.ExamId == item.ExamId)
-                {
-                    DataSource.Exams.RemoveAt(i);
+                LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                $"Error,id:{item.ExamId} not found");
+                throw new Exception($"Exam with ID {item.ExamId} does not exist");
+            }
+                    DataSource.Exams.Remove(exam);
                     DataSource.Exams.Add(item);
                     LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Exam updated successfully");
-                    return;
+                    MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                    "Exam updated successfully");
+            
 
-                }
-
-            }
-            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-$"Error,id:{item.ExamId} not found");
-            throw new Exception($"Exam with ID {item.ExamId} does not exist");
 
         }
     }

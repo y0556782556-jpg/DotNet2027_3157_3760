@@ -3,6 +3,7 @@ using DalApi;
 using DO;
 using System.Reflection;
 using Tools;
+using System.Linq;
 
 namespace DalList
 {
@@ -16,21 +17,17 @@ namespace DalList
 
 
             if (DataSource.Students.Any(s => s?.StudentId == item.StudentId))
-            {
+            {  
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-$"Error,student with ID {item.StudentId} already exists");
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                $"Error,student with ID {item.StudentId} already exists");
                 throw new Exception($"Student with ID {item.StudentId} already exists");
-
             }
                 DataSource.Students.Add(item);
-
 
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
             MethodBase.GetCurrentMethod().DeclaringType.FullName,
             $"Student created successfully with ID: {item.StudentId}");
-
-
 
             return item.StudentId;
         }
@@ -38,42 +35,36 @@ $"Error,student with ID {item.StudentId} already exists");
         public void Delete(int id)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
- MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Start deleting Student");
-            bool flag = false;
-            for(int i=0; i< DataSource.Students.Count;i++)
-            {
-                if (DataSource.Students[i]?.StudentId == id)
-                {
-                    DataSource.Students.Remove(DataSource.Students[i]);
-                    flag = true;
-                    break;
-                }
-            }
-            if (!flag)
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Start deleting Student");
+
+            Student student = DataSource.Students
+                .FirstOrDefault(a => a != null && a.StudentId == id);
+            if(student==null)
             {
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-$"Error,id:{id} not found");
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                $"Error,id:{id} not found");
                 throw new NotExistsExceptions("The id not found");
-
             }
-            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Student deleted successfully");
+            DataSource.Students.Remove(student);
 
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Student deleted successfully");
         }
 
         public Student? Read(int id)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Start reading Student");
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Start reading Student");
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-             MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
             "Finished reading Student");
+
             return DataSource.Students.FirstOrDefault(
-      x => x != null && x.StudentId == id);
+            x => x != null && x.StudentId == id);
         }
 
         public Student? Read(Func<Student, bool> filter)
@@ -92,41 +83,45 @@ MethodBase.GetCurrentMethod().DeclaringType.FullName,
         }
 
         public List<Student?> ReadAll()
+
+        public List<Student?> ReadAll(Func<Student, bool>? filter = null)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Start reading all Students");
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Start reading all Students");
+
+            List<Student> result = filter == null
+                 ? DataSource.Students.ToList()
+                : DataSource.Students.Where(filter).ToList();
 
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
              MethodBase.GetCurrentMethod().DeclaringType.FullName,
             "Finished reading all Students");
 
-            return new List<Student?>(DataSource.Students);
+            return result;
         }
 
         public void Update(Student item)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Start updating Student");
-            for (int i = 0; i < DataSource.Students.Count; i++)
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Start updating Student");
+
+            Student student = DataSource.Students
+                            .FirstOrDefault(a => a != null && a.StudentId == item.StudentId);
+            if(student==null)
             {
-                if (DataSource.Students[i]?.StudentId == item.StudentId)
-                { DataSource.Students.RemoveAt(i);
+                LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                $"Error,id:{item.StudentId} not found");
+
+                throw new Exception($"Student with ID {item.StudentId} does not exist");
+            }
+                    DataSource.Students.Remove(student);
                     DataSource.Students.Add(item);
                     LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Student updated successfully");
-                    return;
-                   
-                }
-
-            }
-            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-$"Error,id:{item.StudentId} not found");
-            throw new Exception($"Student with ID {item.StudentId} does not exist");
-
+                    MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                    "Student updated successfully");
         }
     }
 }

@@ -4,6 +4,7 @@ using DO;
 
 using System.Reflection;
 using Tools;
+using System.Linq;
 
 namespace Dal
 {
@@ -32,24 +33,19 @@ namespace Dal
              MethodBase.GetCurrentMethod().DeclaringType.FullName,
             "Start deleting Answer");
 
-            bool flag = false;
-            for (int i = 0; i < DataSource.Answers.Count; i++)
-            {
-                if (DataSource.Answers[i]?.AnswerId == id)
-                {
-                    DataSource.Answers.Remove(DataSource.Answers[i]);
-                    flag = true;
-                    break;
-                }
-            }
-            if (!flag)
+            Answer? answer = DataSource.Answers
+                .FirstOrDefault(a => a.AnswerId == id);
+            if (answer==null)
             {
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-$"Error,id:{id} not found");
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                $"Error,id:{id} not found");
+
                 throw new NotExistsExceptions("The id not found");
 
             }
+            DataSource.Answers.Remove(answer);
+
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
             MethodBase.GetCurrentMethod().DeclaringType.FullName,
             "Answer deleted successfully");
@@ -68,6 +64,7 @@ $"Error,id:{id} not found");
             return DataSource.Answers.FirstOrDefault(
                  x => x != null && x.AnswerId == id);
         }
+        public List<Answer> ReadAll(Func<Answer, bool>? filter = null)
         public Answer? Read(Func<Answer, bool> filter)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
@@ -86,41 +83,44 @@ $"Error,id:{id} not found");
         public List<Answer> ReadAll()
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Start reading all Answers");
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Start reading all Answers");
+
+            List<Answer> result = filter == null
+                ? DataSource.Answers.ToList()
+                : DataSource.Answers.Where(filter).ToList();
+
 
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
              MethodBase.GetCurrentMethod().DeclaringType.FullName,
             "Finished reading all Answers");
-            return new List<Answer?>(DataSource.Answers);
+
+            return result;
         }
 
         public void Update(Answer item)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Start updating Answer");
-            for (int i = 0; i < DataSource.Answers.Count; i++)
+            MethodBase.GetCurrentMethod().DeclaringType.FullName,
+            "Start updating Answer");
+
+            Answer? answer = DataSource.Answers
+                .FirstOrDefault(a => a != null && a.AnswerId == item.AnswerId);
+            if(answer==null)
             {
-                if (DataSource.Answers[i]?.AnswerId == item.AnswerId)
-                {
-                    DataSource.Answers.RemoveAt(i);
-                    DataSource.Answers.Add(item);
+                LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+                MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                $"Error,id:{item.AnswerId} not found");
 
-                    LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-"Answer updated successfully");
-                    return;
-
-                }
+                throw new Exception($"Answer with ID {item.AnswerId} does not exist");
 
             }
-            LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
-$"Error,id:{item.AnswerId} not found");
-            throw new Exception($"Answer with ID {item.AnswerId} does not exist");
+            DataSource.Answers.Remove(answer);
+             DataSource.Answers.Add(item);
 
-
+             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
+             MethodBase.GetCurrentMethod().DeclaringType.FullName,
+             "Answer updated successfully");
         }
     }
 }
