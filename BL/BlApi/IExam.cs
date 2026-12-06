@@ -1,4 +1,4 @@
-﻿using BO;
+﻿
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -6,7 +6,7 @@ using BO;
 
 namespace BlApi
 {
-    internal interface IExam
+    public interface IExam
     {
         int Create(Exam item); //Creates new entity object in DAL
         Exam? Read(int id); //Reads entity object by its ID 
