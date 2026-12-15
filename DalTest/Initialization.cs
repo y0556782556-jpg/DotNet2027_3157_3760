@@ -129,11 +129,11 @@ namespace DalTest
 
         private static void CreateExam()
         {
-            s_dal.Exam.Create(new Exam(1, SubjectType.Math, DateTime.Now.AddDays(7), 2));
-            s_dal.Exam.Create(new Exam(2, SubjectType.English, DateTime.Now.AddDays(5), 2));
-            s_dal.Exam.Create(new Exam(3, SubjectType.Hebrew, DateTime.Now.AddDays(10), 2));
-            s_dal.Exam.Create(new Exam(4, SubjectType.Biology, DateTime.Now.AddDays(9), 2));
-            s_dal.Exam.Create(new Exam(5, SubjectType.History, DateTime.Now.AddDays(8), 2));
+            s_dal.Exam.Create(new Exam(1, SubjectType.Math, DateTime.Now.AddDays(7), 1));
+            s_dal.Exam.Create(new Exam(2, SubjectType.English, DateTime.Now.AddDays(5), 1));
+            s_dal.Exam.Create(new Exam(3, SubjectType.Hebrew, DateTime.Now.AddDays(10), 1));
+            s_dal.Exam.Create(new Exam(4, SubjectType.Biology, DateTime.Now.AddDays(9), 1));
+            s_dal.Exam.Create(new Exam(5, SubjectType.History, DateTime.Now.AddDays(8), 1));
         }
 
         private static void CreateStudents()
@@ -181,10 +181,10 @@ namespace DalTest
             s_dal.StudentQuestion.Create(new StudentQuestion(4, 101, 2, 2, 4));
             s_dal.StudentQuestion.Create(new StudentQuestion(5, 753, 3, 3, 5));
             s_dal.StudentQuestion.Create(new StudentQuestion(6, 963, 3, 3, 6));
-            s_dal.StudentQuestion.Create(new StudentQuestion(7, 785, 4, 5, 7));
-            s_dal.StudentQuestion.Create(new StudentQuestion(8, 155, 4, 5, 8));
-            s_dal.StudentQuestion.Create(new StudentQuestion(9, 893, 5, 4, 9));
-            s_dal.StudentQuestion.Create(new StudentQuestion(10, 745, 5, 4, 10));
+            s_dal.StudentQuestion.Create(new StudentQuestion(7, 785, 4, 5, 9));
+            s_dal.StudentQuestion.Create(new StudentQuestion(8, 155, 4, 5, 10));
+            s_dal.StudentQuestion.Create(new StudentQuestion(9, 893, 5, 4, 7));
+            s_dal.StudentQuestion.Create(new StudentQuestion(10, 745, 5, 4, 8));
         }
 
         public static void Initialize()

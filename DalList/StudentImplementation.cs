@@ -21,7 +21,7 @@ namespace DalList
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
                 MethodBase.GetCurrentMethod().DeclaringType.FullName,
                 $"Error,student with ID {item.StudentId} already exists");
-                throw new Exception($"Student with ID {item.StudentId} already exists");
+                throw new ExistsIdExceptions($"Student with ID {item.StudentId} already exists");
             }
                 DataSource.Students.Add(item);
 
@@ -45,7 +45,7 @@ namespace DalList
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
                 MethodBase.GetCurrentMethod().DeclaringType.FullName,
                 $"Error,id:{id} not found");
-                throw new NotExistsExceptions("The id not found");
+                throw new NotExistsExceptions("Student with ID {id} does not exist");
             }
             DataSource.Students.Remove(student);
 
@@ -114,7 +114,7 @@ namespace DalList
                 MethodBase.GetCurrentMethod().DeclaringType.FullName,
                 $"Error,id:{item.StudentId} not found");
 
-                throw new Exception($"Student with ID {item.StudentId} does not exist");
+                throw new NotExistsExceptions($"Student with ID {item.StudentId} does not exist");
             }
                     DataSource.Students.Remove(student);
                     DataSource.Students.Add(item);

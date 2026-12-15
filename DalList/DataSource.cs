@@ -17,14 +17,14 @@ namespace Dal
         // ומאפיין get בלבד שמחזיר את הערך הנוכחי ומקדם אותו באחד.
         internal static class Config
         {
-            internal const int minExamId = 100;
+            internal const int minExamId = 1;
             static private int examId = minExamId;
             public static int ExamId => examId++;
 
-            internal const int minQuestionId = 100;
+            internal const int minQuestionId = 1;
             static private int questionId = minQuestionId;
             public static int QuestionId => questionId++;
-            internal const int minAnswerId = 100;
+            internal const int minAnswerId = 1;
             static private int answerId = minAnswerId;
             internal static int AnswerId => answerId++;
             internal const int minStudentQuestionId = 100;

@@ -1,5 +1,4 @@
-﻿using DO;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -11,6 +10,7 @@ namespace BO
         public SubjectType SubjectExam { get; set; }
         public DateTime ExamDate { get; set; }
         public int QuestionCount { get; set; }
-            
+        public override string ToString() => this.ToStringProperty();
+
     }
 }

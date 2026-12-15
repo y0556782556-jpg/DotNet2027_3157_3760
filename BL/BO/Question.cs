@@ -11,5 +11,6 @@ namespace BO
         public string QuestionContent { get; set; }
         public int CorrectAnswerId { get; set; }
         public List<Answer> AnswersList { get; set; }
+        public override string ToString() => this.ToStringProperty();
     }
 }

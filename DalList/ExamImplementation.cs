@@ -33,7 +33,7 @@ namespace DalList
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
             MethodBase.GetCurrentMethod().DeclaringType.FullName,
             $"Error,not to delete");
-            throw new Exception("not to delete");
+            throw new DeletionImpossibleException("Exams cannot be deleted from the system");
         }
 
         public Exam? Read(int id)
@@ -90,7 +90,7 @@ namespace DalList
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
                 MethodBase.GetCurrentMethod().DeclaringType.FullName,
                 $"Error,id:{item.ExamId} not found");
-                throw new Exception($"Exam with ID {item.ExamId} does not exist");
+                throw new NotExistsExceptions($"Exam with ID {item.ExamId} does not exist");
             }
             DataSource.Exams.Remove(exam);
             DataSource.Exams.Add(item);

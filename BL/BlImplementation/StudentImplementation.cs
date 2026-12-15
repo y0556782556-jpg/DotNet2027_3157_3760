@@ -5,19 +5,55 @@ using System.Text;
 
 namespace BlImplementation
 {
-    internal class StudentImplementation:IStudent
+    internal class StudentImplementation : IStudent
     {
         private DalApi.IDal _dal = DalApi.Factory.Get;
 
-        int Create(Student item); //Creates new entity object in DAL
-        Student? Read(int id); //Reads entity object by its ID 
-        List<Student?> ReadAll(Func<Student, bool>? filter = null);// stage 2
-        void Update(Student item); //Updates entity object
-        void Delete(int id); //Deletes an object by its Id
-        Student? Read(Func<Student, bool> filter);
 
-        list<Exam> GetTestsForStudent(int id);
-        List<Question> StartTest(Student student);
-        void CheckTest(Student student);
+
+        public int Create(BO.Student item) //Creates new entity object in DAL
+        {
+            throw new NotImplementedException();
+        }
+
+        public BO.Student? Read(int id) //Reads entity object by its ID
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<BO.Student?> ReadAll(Func<BO.Student, bool>? filter = null) // stage 2
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Update(BO.Student item) //Updates entity object
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Delete(int id) //Deletes an object by its Id
+        {
+            throw new NotImplementedException();
+        }
+
+        public BO.Student? Read(Func<BO.Student, bool> filter)
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<BO.Exam> GetTestsForStudent(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<BO.Question> StartTest(BO.Student student)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void CheckTest(BO.Student student)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

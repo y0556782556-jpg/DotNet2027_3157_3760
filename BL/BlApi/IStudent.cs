@@ -14,7 +14,7 @@ namespace BlApi
         void Delete(int id); //Deletes an object by its Id
         Student? Read(Func<Student, bool> filter);
 
-        list<Exam> GetTestsForStudent(int id);
+        List<Exam> GetTestsForStudent(int id);
         List<Question> StartTest(Student student);
         void CheckTest(Student student);
     }

@@ -40,8 +40,8 @@ namespace Dal
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
                 MethodBase.GetCurrentMethod().DeclaringType.FullName,
                 $"Error,id:{id} not found");
-
-                throw new NotExistsExceptions("The id not found");
+                
+                throw new NotExistsExceptions($"Answer with ID {id} does not exist");
 
             }
             DataSource.Answers.Remove(answer);
@@ -111,7 +111,7 @@ namespace Dal
                 MethodBase.GetCurrentMethod().DeclaringType.FullName,
                 $"Error,id:{item.AnswerId} not found");
 
-                throw new Exception($"Answer with ID {item.AnswerId} does not exist");
+                throw new NotExistsExceptions($"Answer with ID {item.AnswerId} does not exist");
 
             }
             DataSource.Answers.Remove(answer);

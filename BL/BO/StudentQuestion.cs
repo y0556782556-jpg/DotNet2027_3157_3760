@@ -8,5 +8,6 @@ namespace BO
     {
         public int QuestionId { get; set; }
         public int SelectedAnswerId { get; set; }
+        public override string ToString() => this.ToStringProperty();
     }
 }

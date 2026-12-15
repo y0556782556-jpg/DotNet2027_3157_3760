@@ -32,7 +32,7 @@ namespace DalList
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
             MethodBase.GetCurrentMethod().DeclaringType.FullName,
             $"Error,not to delete");
-            throw new Exception("not to delete");
+            throw new DeletionImpossibleException("StudentQuestions cannot be deleted from the system");
         }
 
         public StudentQuestion? Read(int id)
@@ -94,7 +94,7 @@ namespace DalList
                 MethodBase.GetCurrentMethod().DeclaringType.FullName,
                 $"Error,id:{item.StudentQuestionId} not found");
 
-                throw new Exception($"StudentQuestion with ID {item.StudentQuestionId} does not exist");
+                throw new NotExistsExceptions($"StudentQuestion with ID {item.StudentQuestionId} does not exist");
             }
                     DataSource.StudentQuestions.Remove(studentQuestion);
                     DataSource.StudentQuestions.Add(item);
