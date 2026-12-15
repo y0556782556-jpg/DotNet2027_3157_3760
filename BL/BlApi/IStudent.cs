@@ -5,7 +5,7 @@ using BO;
 
 namespace BlApi
 {
-    internal interface IStudent
+    public interface IStudent
     {
         int Create(Student item); //Creates new entity object in DAL
         Student? Read(int id); //Reads entity object by its ID 

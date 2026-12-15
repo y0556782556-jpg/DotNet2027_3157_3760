@@ -5,9 +5,9 @@ using BO;
 
 namespace BlApi
 {
-    internal interface IQuestion
+    public interface IQuestion
     {
-        int Create(Question item); //Creates new entity object in DAL
+        int Create(BO.Question item); //Creates new entity object in DAL
         Question? Read(int id); //Reads entity object by its ID 
         List<Question?> ReadAll(Func<Question, bool>? filter = null);// stage 2
         void Update(Question item); //Updates entity object
