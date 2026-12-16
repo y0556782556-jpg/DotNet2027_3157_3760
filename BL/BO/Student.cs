@@ -12,5 +12,7 @@ namespace BO
         public int ExamId { get; set; }
         public int StudentMark { get; set; }
         public List<StudentQuestion> QuestionsList { get; set; }
+
+        public override string ToString() => this.ToStringProperty();
     }
 }

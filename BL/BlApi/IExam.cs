@@ -15,4 +15,5 @@ namespace BlApi
         void Delete(int id); //Deletes an object by its Id
         Exam? Read(Func<Exam, bool> filter);
     }
+    
 }

@@ -1,49 +1,69 @@
 ﻿using BlApi;
 using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Linq;
-
+using System.Text;
+using static BO.Tools;
 namespace BlImplementation
 {
-    internal class ExamImplementation : IExam
+    internal class ExamImplementation :IExam
     {
-        private DalApi.IDal _dal = DalApi.Factory.Get;
-       
-        public int Create(Exam item)
+        private readonly DalApi.IDal _dal = DalApi.Factory.Get;
+
+
+            public int Create(BO.Exam item)
         {
-            return _dal.Exam.Create(ConvertToDO(item));
+            if (item.QuestionCount <= 0)
+                throw new BO.BlInvalidDataException("Question count must be positive");
+            return _dal.Exam.Create(item.ConvertToDO());
         }
-      public  Exam? Read(int id)
+        public BO.Exam? Read(int id)
         {
             DO.Exam? exam = _dal.Exam.Read(id);
 
-            return exam == null ? null : ConvertToBO(exam);
+            return exam == null ? null : exam.ConvertToBO();
         }
-       public List<Exam?> ReadAll(Func<Exam, bool>? filter = null)
+        public List<BO.Exam?> ReadAll(Func<BO.Exam, bool>? filter = null)
         {
             List<DO.Exam?> exams = _dal.Exam.ReadAll();
-            var result = exams.Select(exam => ConvertToBO(exam));
+            var result = exams.Select(exam => exam.ConvertToBO());
             if (filter != null)
             {
                 result = result.Where(filter);
             }
             return result.ToList();
         }
-         public void Update(Exam item)
+        public void Update(BO.Exam item)
         {
-            _dal.Exam.Update(ConvertToDO(item));
+            if (item.QuestionCount <= 0)
+                throw new BO.BlInvalidDataException("Question count must be positive");
+            try
+              {
+                   _dal.Exam.Update(item.ConvertToDO());
+              }
+               catch (DO.NotExistsExceptions ex)
+              {
+                  throw new BO.BlNotExistsExceptions($"Exam with ID {item.ExamId} does not exist", ex);
+               }
+        }
+        public void Delete(int id)
+        {
+            try
+            {
+                _dal.Exam.Delete(id);
+            }
+            catch (DO.DeletionImpossibleException ex)
+            {
+                throw new BO.BlDeletionImpossibleException($"Exams cannot be deleted from the system", ex);
+            }
 
         }
-       public void Delete(int id)
-        {
-            _dal.Exam.Delete(id);
-
-        }
-      public  Exam? Read(Func<Exam, bool> filter)
+        public BO.Exam? Read(Func<BO.Exam, bool> filter)
         {
             return ReadAll(filter).FirstOrDefault();
 
         }
     }
 }
+
+

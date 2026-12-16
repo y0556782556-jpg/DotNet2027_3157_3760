@@ -9,5 +9,6 @@ namespace BO
         public int AnswerId { get; set; }
         public string AnswerContent { get; set; }
         public bool CorrectAnswer { get; set; }
+        public override string ToString() => this.ToStringProperty(); 
     }
 }

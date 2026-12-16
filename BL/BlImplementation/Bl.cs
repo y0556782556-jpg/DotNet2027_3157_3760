@@ -8,7 +8,7 @@ namespace BlImplementation
     internal class Bl:IBl
     {
         public IStudent Student => new StudentImplementation();
-        public IExam exam => new ExamImplementation();
-        public IQuestion question => new QuestionImplementation();
+        public IExam Exam => new ExamImplementation();
+        public IQuestion Question => new QuestionImplementation();
     }
 }

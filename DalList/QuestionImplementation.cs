@@ -41,7 +41,7 @@ namespace DalList
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
                 MethodBase.GetCurrentMethod().DeclaringType.FullName,
                 $"Error,id:{id} not found");
-                throw new NotExistsExceptions("The id not found");
+                throw new NotExistsExceptions($"Question with ID {id} does not exist");
             }
             DataSource.Questions.Remove(question);
 
@@ -112,7 +112,7 @@ namespace DalList
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
                 MethodBase.GetCurrentMethod().DeclaringType.FullName,
                 $"Error,id:{item.QuestionId} not found");
-                throw new Exception($"Question with ID {item.QuestionId} does not exist");
+                throw new NotExistsExceptions($"Question with ID {item.QuestionId} does not exist");
             }
                     DataSource.Questions.Remove(question);
                     DataSource.Questions.Add(item);
