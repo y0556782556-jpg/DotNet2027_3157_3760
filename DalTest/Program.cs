@@ -142,12 +142,23 @@ namespace DalTest
             catch(Exception e)
             {
                 Console.WriteLine(e.Message); 
-                LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
-MethodBase.GetCurrentMethod().DeclaringType.FullName,
+                LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName,
+MethodBase.GetCurrentMethod().Name,
 $"Error:{e}");
             }
         }
-      
+        private static StudentQuestion GetStudentQuestion(bool isApdate)
+        {
+            int studentQuestionId = 0;
+            if (isApdate)
+                studentQuestionId = GetIntInput("Insert studentQuestionId");
+
+            int studentId = GetIntInput("Insert studentId");
+            int examId = GetIntInput("Insert examId");
+            int questionId = GetIntInput("Insert questionId");
+            int selecteAnswer = GetIntInput("Insert selecteAnswer");
+            return new StudentQuestion(studentQuestionId, studentId, examId, questionId, selecteAnswer);
+        }
         private static Student GetStudent(bool isApdate)
         {
             int id = GetIntInput("Insert student id");
@@ -157,18 +168,7 @@ $"Error:{e}");
             int code = s_dal.Student.GetCode(id, examId);
             return new Student(id, code, name, examId, grade);
         }
-        private static StudentQuestion GetStudentQuestion(bool isApdate)
-        {
-            int studentId = 0;
-            if (isApdate)
-                studentId = GetIntInput("Insert studentId");
-            
-            int studentQuestionId = GetIntInput("Insert studentQuestionId");
-            int examId = GetIntInput("Insert examId");
-            int questionId = GetIntInput("Insert questionId");
-            int selecteAnswer = GetIntInput("Insert selecteAnswer");
-            return new StudentQuestion(studentQuestionId, studentId, examId, questionId, selecteAnswer);
-        }
+        
         private static Question GetQuestion(bool isApdate)
         {
                int questionId = 0;

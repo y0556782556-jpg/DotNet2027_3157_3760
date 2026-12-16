@@ -88,7 +88,7 @@ namespace BlImplementation
                 // 3. שמירת מזהה התשובה הנכונה
                 _dal.Question.Update(item.ConvertToDO() with { CorrectAnswerId = correctAnswerId });
             }
-            catch(DO.NotExistsExceptions ex)
+            catch(DO.DalNotExistsExceptions ex)
             {
                 throw new BO.BlNotExistsExceptions($"Question with ID {item.QuestionId} does not exist",ex);
             }
@@ -101,7 +101,7 @@ namespace BlImplementation
                 _dal.Answer.ReadAll(a => a.QuestionId == id)
                       .ForEach(a => _dal.Answer.Delete(a.AnswerId));
             }
-            catch (DO.NotExistsExceptions ex)
+            catch (DO.DalNotExistsExceptions ex)
             {
                 throw new BO.BlNotExistsExceptions($"Question with ID {id} does not exist", ex);
             }

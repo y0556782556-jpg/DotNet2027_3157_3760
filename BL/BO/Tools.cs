@@ -5,6 +5,8 @@ using System.Reflection;
 using System.Collections;
 
 
+
+
 namespace BO
 {
     internal static class Tools
@@ -12,51 +14,51 @@ namespace BO
 
 
         internal static DO.Exam ConvertToDO(this BO.Exam item)
+        {
+            return new DO.Exam
             {
-                return new DO.Exam
-                {
-                    ExamId = item.ExamId,
-                    SubjectExam = (DO.SubjectType)item.SubjectExam,
-                    ExamDate = item.ExamDate,
-                    QuestionCount = item.QuestionCount
-                };
-            }
+                ExamId = item.ExamId,
+                SubjectExam = (DO.SubjectType)item.SubjectExam,
+                ExamDate = item.ExamDate,
+                QuestionCount = item.QuestionCount
+            };
+        }
         internal static BO.Exam ConvertToBO(this DO.Exam item)
+        {
+            return new BO.Exam
             {
-                return new BO.Exam
-                {
-                    ExamId = item.ExamId,
-                    SubjectExam = (BO.SubjectType)item.SubjectExam,
-                    ExamDate = item.ExamDate,
-                    QuestionCount = item.QuestionCount
-                };
-            }
+                ExamId = item.ExamId,
+                SubjectExam = (BO.SubjectType)item.SubjectExam,
+                ExamDate = item.ExamDate,
+                QuestionCount = item.QuestionCount
+            };
+        }
         internal static DO.Question ConvertToDO(this BO.Question item)
-                {
-                    return new DO.Question
-                    {
-                        QuestionId = item.QuestionId,
-                        SubjectType = (DO.SubjectType)item.SubjectType,
-                        QuestionContent = item.QuestionContent,
-                        CorrectAnswerId = item.CorrectAnswerId
-                    };
-                }
+        {
+            return new DO.Question
+            {
+                QuestionId = item.QuestionId,
+                SubjectType = (DO.SubjectType)item.SubjectType,
+                QuestionContent = item.QuestionContent,
+                CorrectAnswerId = item.CorrectAnswerId
+            };
+        }
         internal static BO.Question ConvertToBO(this DO.Question item)
-                {
-                    return new BO.Question
-                    {
-                        QuestionId = item.QuestionId,
-                        SubjectType = (BO.SubjectType)item.SubjectType,
-                        QuestionContent = item.QuestionContent,
-                        CorrectAnswerId = item.CorrectAnswerId
-                    };
-                }
+        {
+            return new BO.Question
+            {
+                QuestionId = item.QuestionId,
+                SubjectType = (BO.SubjectType)item.SubjectType,
+                QuestionContent = item.QuestionContent,
+                CorrectAnswerId = item.CorrectAnswerId
+            };
+        }
         internal static DO.Answer ConvertToDO(this BO.Answer item)
         {
             return new DO.Answer
             {
                 AnswerId = item.AnswerId,
-                AnswerContent=item.AnswerContent
+                AnswerContent = item.AnswerContent
             };
 
         }
@@ -74,30 +76,13 @@ namespace BO
 
 
         public static string ToStringProperty<T>(this T item)
-                {
+        {
 
-                    string result = "";
-                    foreach (PropertyInfo prop in typeof(T).GetProperties())
-                    {
-                        object? value = prop.GetValue(item);
+            string result = "";
+            foreach (PropertyInfo prop in typeof(T).GetProperties())
+            {
+                object? value = prop.GetValue(item);
 
-                        if (value is IEnumerable enumerable && value is not string)
-                        {
-                            result += $"{prop.Name}:\n";
-                            foreach (object? element in enumerable)
-                            {
-                                result += $"   {element}\n";
-                            }
-                        }
-                        else
-                        {
-                            result += $"{prop.Name}: {value}\n";
-                        }
-                    }
-                    return result;
-                }
-            }
-        }
                 if (value is IEnumerable enumerable && value is not string)
                 {
                     result += $"{prop.Name}:\n";
@@ -113,47 +98,26 @@ namespace BO
             }
             return result;
         }
-        private DO.Exam ConvertToDO(BO.Exam item)
-        {
-            return new DO.Exam
-            {
-                ExamId = item.ExamId,
-                SubjectExam = item.SubjectExam,
-                ExamDate = item.ExamDate,
-                QuestionCount = item.QuestionCount
-            };
-        }
 
-        private  DO.Exam ToDO(this BO.Exam item) => new DO.Exam
-        {
-            ExamId = item.ExamId,
-            SubjectExam = (DO.SubjectType)item.SubjectExam,
-            ExamDate = item.ExamDate,
-            QuestionCount = item.QuestionCount
-        };
-        private BO.Exam ConvertToBO(DO.Exam item)
-        {
-            return new BO.Exam
-            {
-                ExamId = item.ExamId,
-                SubjectExam = item.SubjectExam,
-                ExamDate = item.ExamDate,
-                QuestionCount = item.QuestionCount
-            };
-        }
-        private BO.Student ConvertToBO(DO.Student item)
+
+
+
+
+
+
+        internal static BO.Student ConvertToBO( this DO.Student item)
         {
             return new BO.Student
-            {StudentId=item.StudentId,
-                Code=item.Code,
-                StudentName=item.StudentName,
-                ExamId=item.ExamId,
-                StudentMark=item.StudentMark,
-                QuestionsList=new List<StudentQuestion>(item.QuestionsList)
-
+            {
+                StudentId = item.StudentId,
+                Code = item.Code,
+                StudentName = item.StudentName,
+                ExamId = item.ExamId,
+                StudentMark = item.StudentMark,
+                QuestionsList = new List<BO.StudentQuestion>()
             };
         }
-        private DO.Student ConvertToDO(BO.Student item)
+        internal static DO.Student ConvertToDO(this BO.Student item)
         {
             return new DO.Student
             {
@@ -162,7 +126,6 @@ namespace BO
                 StudentName = item.StudentName,
                 ExamId = item.ExamId,
                 StudentMark = item.StudentMark,
-                QuestionsList = new List<StudentQuestion>(item.QuestionsList)
 
             };
         }

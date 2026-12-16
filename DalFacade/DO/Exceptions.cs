@@ -1,20 +1,23 @@
 ﻿
 namespace DO;
 
-public class ExistsIdExceptions:Exception
+[Serializable]
+public class DalExistsIdExceptions:Exception
 {
-    public ExistsIdExceptions(string message) : base(message) { }
-    public ExistsIdExceptions(string message,Exception innerException) : base(message, innerException) { }
+    public DalExistsIdExceptions(string message) : base(message) { }
+    public DalExistsIdExceptions(string message,Exception innerException) : base(message, innerException) { }
 }
 
-public class NotExistsExceptions : Exception
+[Serializable]
+public class DalNotExistsExceptions : Exception
 {
-    public NotExistsExceptions(string message) : base(message) { }
-    public NotExistsExceptions(string message, Exception innerException) : base(message, innerException) { }
+    public DalNotExistsExceptions(string message) : base(message) { }
+    public DalNotExistsExceptions(string message, Exception innerException) : base(message, innerException) { }
 }
-public class DeletionImpossibleException : Exception
+[Serializable]
+public class DalDeletionImpossibleException : Exception
 {
-    public DeletionImpossibleException(string message) : base(message) { }
-    public DeletionImpossibleException(string message, Exception innerException)
+    public DalDeletionImpossibleException(string message) : base(message) { }
+    public DalDeletionImpossibleException(string message, Exception innerException)
         : base(message, innerException) { }
 }

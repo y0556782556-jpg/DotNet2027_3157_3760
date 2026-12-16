@@ -1,7 +1,7 @@
 using Dal;
 using DalApi;
 
-namespace DalList
+namespace Dal
 { 
 
    internal sealed class DalList : IDal

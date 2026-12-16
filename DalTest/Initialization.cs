@@ -1,111 +1,136 @@
+﻿namespace DalTest;
 
+using DO;
+using DalApi;
 
-
-namespace DalTest
+/// <summary>
+/// אתחול בסיס הנתונים: 5 מבחנים, 20 שאלות, 60 תשובות ו-25 נבחנים (5 לכל מבחן)
+/// </summary>
+public static class Initialization
 {
-    using DO;
-    using DalApi;
-    using System;
-    using System.Collections.Generic;
+    private static IDal s_dal = null!;
 
-    public static class Initialization
+    private const int questionsInExam = 3;
+
+    // המזהים נוצרים ב-DAL, ולכן שומרים את הערכים שחזרו מ-Create
+    private static readonly List<int> examsId = new();
+    private static readonly List<int> questionsId = new();
+
+    private static readonly SubjectType[] subjects =
     {
-        private static IDal s_dal;
+        SubjectType.Math, SubjectType.English, SubjectType.Hebrew, SubjectType.Biology, SubjectType.History
+    };
 
-        private static Dictionary<SubjectType, int> examsId = new()
-        {
-            { SubjectType.Math, 1 },
-            { SubjectType.English, 2 },
-            { SubjectType.Hebrew, 3 },
-            { SubjectType.Biology, 4 },
-            { SubjectType.History, 5 }
-        };
+    // נושא, תוכן השאלה, מיקום התשובה הנכונה (מתחיל ב-0), תשובות
+    private static readonly (SubjectType Subject, string Content, int Correct, string[] Answers)[] questionsData =
+    {
+        (SubjectType.Math, "7 * 8 = ?", 1, new[] { "54", "56", "64" }),
+        (SubjectType.Math, "What is 25% of 80?", 0, new[] { "20", "25", "40" }),
+        (SubjectType.Math, "Solve: 2x + 6 = 14", 2, new[] { "3", "5", "4" }),
+        (SubjectType.Math, "How many degrees are in a triangle?", 1, new[] { "90", "180", "360" }),
 
-        private static List<int> questionsId = new()
-        {
-            1, 2, 3, 4, 5
-        };
+        (SubjectType.English, "What is the past tense of 'go'?", 2, new[] { "goed", "gone", "went" }),
+        (SubjectType.English, "What is the plural of 'child'?", 0, new[] { "children", "childs", "childes" }),
+        (SubjectType.English, "She ___ to school every day.", 1, new[] { "go", "goes", "going" }),
+        (SubjectType.English, "What is the opposite of 'early'?", 0, new[] { "late", "fast", "soon" }),
 
-        private static List<int> answersId = new()
-        {
-            1, 2, 3, 4, 5, 6, 7, 8, 9, 10
-        };
+        (SubjectType.Hebrew, "How many letters are in the Hebrew alphabet (without final letters)?", 1, new[] { "20", "22", "27" }),
+        (SubjectType.Hebrew, "How many final letters are there in Hebrew?", 2, new[] { "3", "4", "5" }),
+        (SubjectType.Hebrew, "What is the plural of 'sefer'?", 0, new[] { "sfarim", "sfarot", "sefers" }),
+        (SubjectType.Hebrew, "Which letter comes after 'gimel'?", 1, new[] { "bet", "dalet", "he" }),
 
-        private static List<int> studentsId = new()
-        {
-            123, 456, 789, 101, 753,
-            963, 785, 155, 893, 745
-        };
+        (SubjectType.Biology, "Which organ pumps the blood?", 0, new[] { "Heart", "Liver", "Lungs" }),
+        (SubjectType.Biology, "Which gas do plants absorb in photosynthesis?", 2, new[] { "Oxygen", "Nitrogen", "Carbon dioxide" }),
+        (SubjectType.Biology, "What is the basic unit of life?", 1, new[] { "Atom", "Cell", "Tissue" }),
+        (SubjectType.Biology, "How many legs does an insect have?", 0, new[] { "6", "8", "4" }),
 
-        private static void CreateExam()
+        (SubjectType.History, "Who built the First Temple?", 1, new[] { "King David", "King Solomon", "Ezra" }),
+        (SubjectType.History, "Which empire destroyed the Second Temple?", 2, new[] { "Babylon", "Greece", "Rome" }),
+        (SubjectType.History, "In which year was the State of Israel founded?", 0, new[] { "1948", "1917", "1967" }),
+        (SubjectType.History, "Which empire was defeated by the Hasmoneans?", 1, new[] { "Persian", "Seleucid", "Roman" })
+    };
+
+    // תעודת זהות, שם, מספר תשובות נכונות (null = עוד לא ניגשה למבחן). 5 נבחנים לכל מבחן, לפי הסדר
+    private static readonly (int Id, string Name, int? CorrectCount)[] studentsData =
+    {
+        (123, "Rachel Levi", 3), (456, "Michal Cohen", 2), (111, "Sara Klein", null), (112, "Lea Katz", 1), (113, "Dina Roth", 3),
+        (789, "Yael Israeli", 3), (101, "Chaya Rath", 1), (114, "Miri Stern", null), (115, "Tova Adler", 3), (116, "Rivka Weiss", 2),
+        (753, "Shira Gantz", 2), (963, "Ruth Beri", 3), (117, "Esti Gold", null), (118, "Noa Segal", 1), (119, "Bracha Fried", 3),
+        (785, "Shani More", 3), (155, "Renana Vinter", 3), (120, "Hadas Blau", null), (121, "Ayala Perl", 2), (122, "Malka Green", 1),
+        (893, "Mali Lev", 3), (745, "Naama Sompo", 2), (124, "Yehudit Paz", null), (125, "Efrat Shor", 1), (126, "Gila Berg", 3)
+    };
+
+    private static void createExams()
+    {
+        for (int i = 0; i < subjects.Length; i++)
+            examsId.Add(s_dal.Exam.Create(new Exam(0, subjects[i], DateTime.Now.AddDays(5 + i), questionsInExam)));
+    }
+
+    private static void createQuestions()
+    {
+        // מזהה התשובה הנכונה מתעדכן ב-createAnswers, אחרי שהתשובות נוצרו
+        foreach (var q in questionsData)
+            questionsId.Add(s_dal.Question.Create(new Question(0, q.Subject, q.Content, 0)));
+    }
+
+    private static void createAnswers()
+    {
+        for (int i = 0; i < questionsData.Length; i++)
         {
-            s_dal.Exam.Create(new Exam(1, SubjectType.Math, DateTime.Now.AddDays(7), 1));
-            s_dal.Exam.Create(new Exam(2, SubjectType.English, DateTime.Now.AddDays(5), 1));
-            s_dal.Exam.Create(new Exam(3, SubjectType.Hebrew, DateTime.Now.AddDays(10), 1));
-            s_dal.Exam.Create(new Exam(4, SubjectType.Biology, DateTime.Now.AddDays(9), 1));
-            s_dal.Exam.Create(new Exam(5, SubjectType.History, DateTime.Now.AddDays(8), 1));
+            var q = questionsData[i];
+            int[] answersId = q.Answers
+                .Select(content => s_dal.Answer.Create(new Answer(0, questionsId[i], content)))
+                .ToArray();
+            s_dal.Question.Update(new Question(questionsId[i], q.Subject, q.Content, answersId[q.Correct]));
         }
+    }
 
-        private static void CreateStudents()
+    private static void createStudents()
+    {
+        for (int i = 0; i < studentsData.Length; i++)
         {
-            s_dal.Student.Create(new Student(123,1000, "Rachel Levi", 1, 100));
-            s_dal.Student.Create(new Student(456, 1001, "Michal Choen", 1, 80));
-            s_dal.Student.Create(new Student(789, 1002, "Yeal Israeli", 2, 90));
-            s_dal.Student.Create(new Student(101, 1003, "Chaya Rath", 2, 55));
-            s_dal.Student.Create(new Student(753, 1004, "Shira Gantz", 3, 78));
-            s_dal.Student.Create(new Student(963, 1005, "Ruth Beri", 3, 96));
-            s_dal.Student.Create(new Student(785,1006, "Shani More", 4, 100));
-            s_dal.Student.Create(new Student(155, 1007, "Renana Vinter", 4, 90));
-            s_dal.Student.Create(new Student(893, 1008, "Mali Lev", 5, 89));
-            s_dal.Student.Create(new Student(745, 1009, "Naama Sompo", 5, 76));
+            var s = studentsData[i];
+            int mark = (int)Math.Round(100.0 * (s.CorrectCount ?? 0) / questionsInExam);
+            // הקוד (השדה השני) מחושב ב-DAL
+            s_dal.Student.Create(new Student(s.Id, 0, s.Name, examsId[i / 5], mark));
         }
+    }
 
-        private static void CreateQuestion()
+    private static void createStudentQuestions()
+    {
+        for (int i = 0; i < studentsData.Length; i++)
         {
-            s_dal.Question.Create(new Question(1, SubjectType.Math, "Question0", 1));
-            s_dal.Question.Create(new Question(2, SubjectType.English, "Question1", 3));
-            s_dal.Question.Create(new Question(3, SubjectType.Hebrew, "Question2", 5));
-            s_dal.Question.Create(new Question(4, SubjectType.History, "Question3", 7));
-            s_dal.Question.Create(new Question(5, SubjectType.Biology, "Question4", 9));
-        }
+            var s = studentsData[i];
+            if (s.CorrectCount == null)
+                continue;
 
-        private static void CreateAnswer()
-        {
-            s_dal.Answer.Create(new Answer(1, 1, "answerCorrect0"));
-            s_dal.Answer.Create(new Answer(1, 1, "answerUnCorrect0"));
-            s_dal.Answer.Create(new Answer(2, 2, "answerCorrect1"));
-            s_dal.Answer.Create(new Answer(2, 2, "answerUnCorrect1"));
-            s_dal.Answer.Create(new Answer(4, 3, "answerCorrect2"));
-            s_dal.Answer.Create(new Answer(4, 3, "answerUnCorrect2"));
-            s_dal.Answer.Create(new Answer(1, 4, "answerCorrect3"));
-            s_dal.Answer.Create(new Answer(1, 4, "answerUnCorrect3"));
-            s_dal.Answer.Create(new Answer(1, 5, "answerCorrect4"));
-            s_dal.Answer.Create(new Answer(1, 5, "answerUnCorrect4"));
+            SubjectType subject = subjects[i / 5];
+            List<Question?> questions = s_dal.Question.ReadAll(q => q.SubjectType == subject)
+                .Take(questionsInExam).ToList();
+            for (int j = 0; j < questions.Count; j++)
+            {
+                Question question = questions[j]!;
+                int selectedAnswerId = j < s.CorrectCount
+                    ? question.CorrectAnswerId
+                    : s_dal.Answer.Read(a => a.QuestionId == question.QuestionId
+                                          && a.AnswerId != question.CorrectAnswerId)!.AnswerId;
+                s_dal.StudentQuestion.Create(
+                    new StudentQuestion(0, s.Id, examsId[i / 5], question.QuestionId, selectedAnswerId));
+            }
         }
+    }
 
-        private static void CreateStudentQuestion()
-        {
-            s_dal.StudentQuestion.Create(new StudentQuestion(1, 123, 1, 1, 1));
-            s_dal.StudentQuestion.Create(new StudentQuestion(2, 456, 1, 1, 2));
-            s_dal.StudentQuestion.Create(new StudentQuestion(3, 789, 2, 2, 3));
-            s_dal.StudentQuestion.Create(new StudentQuestion(4, 101, 2, 2, 4));
-            s_dal.StudentQuestion.Create(new StudentQuestion(5, 753, 3, 3, 5));
-            s_dal.StudentQuestion.Create(new StudentQuestion(6, 963, 3, 3, 6));
-            s_dal.StudentQuestion.Create(new StudentQuestion(7, 785, 4, 5, 9));
-            s_dal.StudentQuestion.Create(new StudentQuestion(8, 155, 4, 5, 10));
-            s_dal.StudentQuestion.Create(new StudentQuestion(9, 893, 5, 4, 7));
-            s_dal.StudentQuestion.Create(new StudentQuestion(10, 745, 5, 4, 8));
-        }
+    /// <summary>
+    /// מאתחלת את כל הרשימות
+    /// </summary>
+    public static void Initialize()
+    {
+        s_dal = DalApi.Factory.Get;
 
-        public static void Initialize()
-        {
-            s_dal = DalApi.Factory.Get; 
-
-            CreateExam();
-            CreateAnswer();
-            CreateQuestion();
-            CreateStudents();
-            CreateStudentQuestion();
-        }
+        createExams();
+        createQuestions();
+        createAnswers();
+        createStudents();
+        createStudentQuestions();
     }
 }

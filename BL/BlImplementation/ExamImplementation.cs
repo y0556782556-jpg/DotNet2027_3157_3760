@@ -41,7 +41,7 @@ namespace BlImplementation
               {
                    _dal.Exam.Update(item.ConvertToDO());
               }
-               catch (DO.NotExistsExceptions ex)
+               catch (DO.DalNotExistsExceptions ex)
               {
                   throw new BO.BlNotExistsExceptions($"Exam with ID {item.ExamId} does not exist", ex);
                }
@@ -52,7 +52,7 @@ namespace BlImplementation
             {
                 _dal.Exam.Delete(id);
             }
-            catch (DO.DeletionImpossibleException ex)
+            catch (DO.DalDeletionImpossibleException ex)
             {
                 throw new BO.BlDeletionImpossibleException($"Exams cannot be deleted from the system", ex);
             }
