@@ -15,21 +15,21 @@ namespace DalList
             MethodBase.GetCurrentMethod().DeclaringType.FullName,
             "Start creating student");
 
+            int code = GetCode(item.StudentId, item.ExamId);
 
-            if (DataSource.Students.Any(s => s?.StudentId == item.StudentId))
+            if (DataSource.Students.Any(s => s?.Code == code))
             {  
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
                 MethodBase.GetCurrentMethod().DeclaringType.FullName,
                 $"Error,student with ID {item.StudentId} already exists");
-                throw new Exception($"Student with ID {item.StudentId} already exists");
+               throw new ExistsIdExceptions($"Student with ID {item.StudentId} already exists");
             }
-                DataSource.Students.Add(item);
-
+            DataSource.Students.Add(item with { Code = code });
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
             MethodBase.GetCurrentMethod().DeclaringType.FullName,
             $"Student created successfully with ID: {item.StudentId}");
-
-            return item.StudentId;
+            return code;
+           
         }
 
         public void Delete(int id)
@@ -39,7 +39,7 @@ namespace DalList
             "Start deleting Student");
 
             Student student = DataSource.Students
-                .FirstOrDefault(a => a != null && a.StudentId == id);
+                .FirstOrDefault(a => a != null && a.Code == id);
             if(student==null)
             {
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
@@ -64,7 +64,7 @@ namespace DalList
             "Finished reading Student");
 
             return DataSource.Students.FirstOrDefault(
-            x => x != null && x.StudentId == id);
+            x => x != null && x.Code == id);
         }
 
         public Student? Read(Func<Student, bool> filter)
@@ -91,8 +91,8 @@ namespace DalList
 
             List<Student> result = filter == null
                  ? DataSource.Students.ToList()
-                : DataSource.Students.Where(filter).ToList();
-
+                : DataSource.Students.Where(s => s != null && filter(s)).ToList();
+            
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
              MethodBase.GetCurrentMethod().DeclaringType.FullName,
             "Finished reading all Students");
@@ -107,14 +107,14 @@ namespace DalList
             "Start updating Student");
 
             Student student = DataSource.Students
-                            .FirstOrDefault(a => a != null && a.StudentId == item.StudentId);
+                            .FirstOrDefault(a => a != null && a.Code == item.Code);
             if(student==null)
             {
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().Name,
                 MethodBase.GetCurrentMethod().DeclaringType.FullName,
                 $"Error,id:{item.StudentId} not found");
 
-                throw new Exception($"Student with ID {item.StudentId} does not exist");
+                throw new NotExistsExceptions($"Student with ID {item.StudentId} does not exist");
             }
                     DataSource.Students.Remove(student);
                     DataSource.Students.Add(item);
@@ -122,5 +122,11 @@ namespace DalList
                     MethodBase.GetCurrentMethod().DeclaringType.FullName,
                     "Student updated successfully");
         }
+       public int GetCode(int studentId, int examId)
+        {
+            return int.Parse($"{studentId}{examId}");
+
+        }
+
     }
 }

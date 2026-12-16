@@ -9,26 +9,7 @@ namespace BlImplementation
     internal class ExamImplementation : IExam
     {
         private DalApi.IDal _dal = DalApi.Factory.Get;
-        private DO.Exam ConvertToDO(BO.Exam item)
-        {
-            return new DO.Exam
-            {
-                ExamId = item.ExamId,
-                SubjectExam = item.SubjectExam,
-                ExamDate = item.ExamDate,
-                QuestionCount = item.QuestionCount
-            };
-        }
-        private BO.Exam ConvertToBO(DO.Exam item)
-        {
-            return new BO.Exam
-            {
-                ExamId = item.ExamId,
-                SubjectExam = item.SubjectExam,
-                ExamDate = item.ExamDate,
-                QuestionCount = item.QuestionCount
-            };
-        }
+       
         public int Create(Exam item)
         {
             return _dal.Exam.Create(ConvertToDO(item));

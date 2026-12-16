@@ -147,17 +147,15 @@ MethodBase.GetCurrentMethod().DeclaringType.FullName,
 $"Error:{e}");
             }
         }
+      
         private static Student GetStudent(bool isApdate)
         {
-            int id = 0;
-          if(isApdate)
-                id = GetIntInput("Insert id");
-            int sec = GetIntInput("Insert second id");
+            int id = GetIntInput("Insert student id");
             string name = GetStringInput("Insert name");
             int examId = GetIntInput("Insert examId");
             int grade = GetIntInput("Insert grade");
-            return new Student(id,sec, name, examId, grade);
-
+            int code = s_dal.Student.GetCode(id, examId);
+            return new Student(id, code, name, examId, grade);
         }
         private static StudentQuestion GetStudentQuestion(bool isApdate)
         {
@@ -175,7 +173,7 @@ $"Error:{e}");
         {
                int questionId = 0;
                if (isApdate)
-                    GetIntInput("Insert questionId");
+                   questionId= GetIntInput("Insert questionId");
                 string questionContent = GetStringInput("Insert questionContent");
                 int correctAnswerId = GetIntInput("Insert correctAnswerId");
             SubjectType subjectType = (SubjectType)GetIntInput("Enter subject type(0:math,1:English,2:Hebrew,3:Biology,4:History");
@@ -186,7 +184,7 @@ $"Error:{e}");
         {
             int answerId = 0;
             if (isApdate)
-                GetIntInput("Insert answerId");
+               answerId=     GetIntInput("Insert answerId");
             int questionId = GetIntInput("Insert questionId");
             string answerContent = GetStringInput("Insert answerContent");
                 return new Answer(answerId, questionId,answerContent);
@@ -196,7 +194,7 @@ $"Error:{e}");
         {
             int examId = 0;
             if (isApdate)
-                GetIntInput("Insert examId");
+             examId=  GetIntInput("Insert examId");
             SubjectType subjectExam = (SubjectType)GetIntInput("Enter subject type(0:math,1:English,2:Hebrew,3:Biology,4:History");
             int questionCount = GetIntInput("Insert questionCount");
             DateTime date = GetDateInput("Enter exam date (yyyy-MM-dd):");
