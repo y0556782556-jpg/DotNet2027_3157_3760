@@ -10,7 +10,10 @@ namespace DalTest
         public static readonly IDal s_dal  = DalApi.Factory.Get;
         static void Main(string[] args)
         {
-            Initialization.Initialize();
+            Console.WriteLine("Would you like to create initial data? (Y/N)");
+            string? answer = Console.ReadLine();
+            if (answer=="y"||answer=="Y")
+                 Initialization.Initialize();
             string selection = "start";
             while(selection!="0")
             {

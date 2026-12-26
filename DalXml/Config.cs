@@ -6,7 +6,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace Dal  {
+namespace Dal
+{
     internal static class Config
     {
         private static readonly string s_data_config = "data-config";
