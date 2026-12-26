@@ -1,7 +1,6 @@
 ﻿namespace Dal;
 using DalApi;
 
-// מימוש IDal בעזרת קבצי XML, כ-Singleton
 internal sealed class DalXml : IDal
 {
     private static readonly DalXml instance = new DalXml();
